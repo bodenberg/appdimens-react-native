@@ -35,7 +35,12 @@ export const AppState = {
   },
 };
 
-export const Platform: {OS: string; isTV: boolean; select: (o: any) => any} = {
+export const Platform: {
+  OS: string;
+  isTV: boolean;
+  constants?: {uiMode?: string};
+  select: (o: any) => any;
+} = {
   OS: 'android',
   isTV: false,
   select: (o: any) => o.android ?? o.default,

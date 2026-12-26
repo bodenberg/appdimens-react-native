@@ -6,6 +6,7 @@ Responsive dimension helpers for React Native. Each strategy has its own guide. 
 
 - [API conventions](API-CONVENTIONS.md) — prefixes, suffixes, `Px` naming, facilitators, Plain chains, builders, escape hatches.
 - [Migrating from Android](MIGRATION-FROM-ANDROID.md) — Compose/Views → React Native translation and behavioural differences.
+- [Fire OS and Vega OS](FIRE-OS-AND-VEGA.md) — Fire TV, Fire tablets and React Native for Vega.
 - [Performance](PERFORMANCE.md) — snapshot + factor-table architecture and benchmark.
 - [Agent skill](../skills/SKILL.md) — workflow for AI assistants working with the library.
 

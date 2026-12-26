@@ -252,7 +252,7 @@ DimenCache.setUiModeType(UiModeType.CAR);      // without a provider
 DimenCache.setMetricsOverride({width: 800, height: 1280}); // Storybook / tests
 ```
 
-TV is detected automatically (`Platform.isTV`), and visionOS as `VR_HEADSET`. Fold/flip, car, watch or desk modes cannot be detected from JavaScript — feed them from your hinge/posture library through the provider or `DimenCache.setUiModeType`.
+TV is detected automatically (`Platform.isTV`, or `Platform.constants.uiMode` on Vega OS), and visionOS as `VR_HEADSET`. Fold/flip, car, watch or desk modes cannot be detected from JavaScript — feed them from your hinge/posture library through the provider or `DimenCache.setUiModeType`.
 
 ---
 

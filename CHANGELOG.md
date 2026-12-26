@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows
   - **APIs:** `defineCustomStrategy`, `loadCustomStrategies`, `cdp` / `csp` / `cdpPx` / `cspPx`, `CustomStrategyProvider` / `useCustomStrategy`, `setDefaultCustomStrategy`, and opt-in `(16).cdp` / `(16).cdpWith(brand)` via `/custom/number`.
   - **Device class** comes from UI mode, `Platform.isTV`, desktop platforms and size, and can be overridden.
   - **Tests:** a cross-platform parity fixture.
+- **Vega OS (Fire TV):** TV mode is also read from `Platform.constants.uiMode`, and a new guide covers [Fire OS and Vega OS](docs/FIRE-OS-AND-VEGA.md).
 
 ## [3.2.0] - 2026-10-12
 
