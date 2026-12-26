@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "AppDimens",
+    "slug": "appdimens-example",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E1A2B",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.appdimens.example"
+    },
+    "android": {
+      "package": "com.appdimens.example"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

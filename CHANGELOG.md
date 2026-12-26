@@ -19,6 +19,8 @@ All notable changes to this project are documented here. The format follows
   shorter side of the window, as reported by Android. React Native does not expose it, so it stays optional and nothing changes without it.
   With it the library passes every shared [conformance case](https://github.com/bodenberg/appdimens/tree/main/conformance), 15,347 of 15,347.
 - **Vega OS (Fire TV):** TV mode is also read from `Platform.constants.uiMode`, and a new guide covers [Fire OS and Vega OS](docs/FIRE-OS-AND-VEGA.md).
+- **Example app:** `example/` is now a complete Expo app for Android, iOS and the web, with every strategy, conditions, text and font size,
+  custom strategies, resize and physical units, on a window you choose.
 
 ## [3.2.0] - 2026-10-12
 

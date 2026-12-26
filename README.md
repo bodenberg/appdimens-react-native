@@ -68,6 +68,8 @@ Strategies you do not import are not bundled. Per-strategy guides: [docs/](docs/
 
 > Using an old Metro without package `exports` support? The sub-paths still resolve through the proxy folders shipped in the package (`power/package.json`, …).
 
+**Example app:** [`example/`](example/README.md) shows everything on a phone, tablet, TV or split window you choose: `cd example && npm install && npm run web` (or `android`, `ios`).
+
 ---
 
 ## Core concepts

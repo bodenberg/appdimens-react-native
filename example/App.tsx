@@ -1,181 +1,122 @@
 /**
- * AppDimens Dynamic for React Native — usage tour.
- *
- * Drop this file into any React Native / Expo app (after `npm i appdimens-react-native`) and
- * render <App />. Rotate the device, resize the window or change the font size to see every
- * value update. It is type-checked in CI (`npm run typecheck`).
+ * AppDimens for React Native: the complete example. Every page runs inside a window you choose:
+ * this device, or a phone, tablet, TV, laptop or split window drawn to scale.
  */
-import React from 'react';
-import {ScrollView, Text, View} from 'react-native';
-import {
-  AppDimensProvider,
-  DpQualifier,
-  DimenStyleSheet,
-  Orientation,
-  UiModeType,
-  createDimenStyles,
-  hdp,
-  scaledDp,
-  sdp,
-  sdpRotate,
-  sdpScreen,
-  sem,
-  ssp,
-  useDimenMetrics,
-  wdp,
-} from '../src';
-import {pwsdp, pwssp} from '../src/strategies/power';
-import {fsdp} from '../src/strategies/fluid';
-import {spaceW} from '../src/strategies/percent';
-import {AutoResizeText, useAutoResizeSquareSize} from '../src/resize';
-import {
-  CustomPresets,
-  CustomStrategyProvider,
-  customScaleStrategy,
-  defineCustomStrategy,
-  useCustomStrategy,
-} from '../src/custom';
-import {mm} from '../src/units';
+import React, {useState} from 'react';
+import {Pressable, ScrollView, Text, View} from 'react-native';
+import {createDimenStyles, hdp, sdp, useDimenMetrics} from 'appdimens-react-native';
+import {Label, colors} from './kit';
+import {Preview, SCREENS, ScreenName} from './Preview';
+import {Conditions} from './pages/Conditions';
+import {Custom} from './pages/Custom';
+import {Departures} from './pages/Departures';
+import {Resize} from './pages/Resize';
+import {Strategies} from './pages/Strategies';
+import {TextSizes} from './pages/TextSizes';
+import {Units} from './pages/Units';
 
-// 1) Styles computed once per window snapshot and shared by every component.
+const PAGES = {
+  Departures,
+  Strategies,
+  Conditions,
+  Text: TextSizes,
+  'Your own': Custom,
+  Resize,
+  Units,
+};
+type PageName = keyof typeof PAGES;
+
+const FONT_SIZES = [1, 1.3, 1.6];
+
 const useStyles = createDimenStyles(() => ({
-  screen: {padding: sdp(16), gap: sdp(12)},
-  card: {padding: sdp(12), borderRadius: sdp(12), backgroundColor: '#eef2ff'},
-  title: {fontSize: ssp(20), fontWeight: '700' as const},
-  body: {fontSize: ssp(14)},
+  menuRow: {flexGrow: 0, borderBottomWidth: 1, borderColor: colors.line},
+  menuRowContent: {paddingHorizontal: sdp(8)},
+  menuColumn: {width: sdp(92), paddingTop: hdp(12), borderRightWidth: 1, borderColor: colors.line},
+  menuItem: {paddingVertical: sdp(9), paddingHorizontal: sdp(8)},
+  page: {padding: sdp(14), gap: sdp(12)},
 }));
 
-// 2) Token style sheets, if you prefer declaring units in strings.
-const useTokens = DimenStyleSheet.create({
-  badge: {paddingHorizontal: '8sdp', paddingVertical: '4hdp', borderRadius: '6sdp'},
-  badgeText: {fontSize: '12ssp'},
-});
-
-// 3) Builders: declare once, read anywhere (Android `scaledDp().screen(...)`).
-const avatar = scaledDp(48)
-  .screen(UiModeType.TELEVISION, 96)
-  .screen(DpQualifier.SMALL_WIDTH, 600, 72)
-  .screen(Orientation.LANDSCAPE, 40);
-
-function MetricsCard() {
-  const m = useDimenMetrics(); // re-render on rotation / resize / font scale
+/** The app itself. The menu is a column on wide windows and a row on the others. */
+function Gallery({page, onPage}: {page: PageName; onPage: (page: PageName) => void}) {
+  const {screenWidthDp, isLandscape} = useDimenMetrics(); // renders again when the window changes
   const styles = useStyles();
+  const wide = isLandscape && screenWidthDp >= 700;
+  const Page = PAGES[page];
+  const items = (Object.keys(PAGES) as PageName[]).map(name => (
+    <Pressable
+      key={name}
+      accessibilityRole="tab"
+      accessibilityState={{selected: name === page}}
+      style={styles.menuItem}
+      onPress={() => onPage(name)}>
+      <Label size={13} bold={name === page} color={name === page ? colors.lamp : colors.dim}>
+        {name}
+      </Label>
+    </Pressable>
+  ));
   return (
-    <View style={styles.card}>
-      <Text style={styles.title}>Window</Text>
-      <Text style={styles.body}>
-        {m.screenWidthDp}×{m.screenHeightDp} dp · sw {m.smallestWidthDp} · {m.orientation} ·{' '}
-        {m.uiModeType} · font ×{m.fontScale}
-      </Text>
+    <View style={{flex: 1, flexDirection: wide ? 'row' : 'column'}}>
+      {wide ? (
+        <View style={styles.menuColumn}>{items}</View>
+      ) : (
+        <ScrollView horizontal style={styles.menuRow} contentContainerStyle={styles.menuRowContent}>
+          {items}
+        </ScrollView>
+      )}
+      <ScrollView key={page} style={{flex: 1}} contentContainerStyle={styles.page}>
+        <Page />
+      </ScrollView>
     </View>
   );
 }
 
-function StrategiesCard() {
-  useDimenMetrics();
-  const styles = useStyles();
-  const rows: Array<[string, number]> = [
-    ['sdp(16)', sdp(16)],
-    ['hdp(16)', hdp(16)],
-    ['wdp(16)', wdp(16)],
-    ['pwsdp(16) power', pwsdp(16)],
-    ['fsdp(16) fluid', fsdp(16)],
-    ['spaceW(10) 10% width', spaceW(10)],
-    ['mm(10) physical', mm(10)],
-    ['sdpRotate(80, 50)', sdpRotate(80, 50)],
-    [
-      'sdpScreen(70,150,TV,sw,600)',
-      sdpScreen(70, 150, UiModeType.TELEVISION, DpQualifier.SMALL_WIDTH, 600),
-    ],
-    ['avatar builder', avatar.sdp],
-  ];
+/**
+ * A button of the bar on top. The bar belongs to the real window while `sdp` answers for the chosen
+ * one, so the bar uses fixed sizes.
+ */
+function BarButton({title, on, onPress}: {title: string; on?: boolean; onPress: () => void}) {
   return (
-    <View style={styles.card}>
-      <Text style={styles.title}>Strategies</Text>
-      {rows.map(([label, value]) => (
-        <Text key={label} style={styles.body}>
-          {label} = {value.toFixed(2)} dp
-        </Text>
-      ))}
-      <Text style={{fontSize: pwssp(14)}}>pwssp(14) — power font</Text>
-      <Text style={{fontSize: sem(14)}}>sem(14) — ignores the user font scale</Text>
-    </View>
-  );
-}
-
-function ResizeCard() {
-  const styles = useStyles();
-  const tokens = useTokens();
-  const {size, onLayout} = useAutoResizeSquareSize({min: 24, max: 160, step: 4});
-  return (
-    <View style={styles.card}>
-      <Text style={styles.title}>Resize</Text>
-      <AutoResizeText minSp={12} maxSp={32} maxLines={1} style={{fontWeight: '600'}}>
-        A headline that always fits on one line
-      </AutoResizeText>
-      <View style={{height: hdp(120)}} onLayout={onLayout}>
-        <View
-          style={{width: size, height: size, backgroundColor: '#6366f1', borderRadius: sdp(8)}}
-        />
-      </View>
-      <View style={[tokens.badge, {backgroundColor: '#c7d2fe', alignSelf: 'flex-start'}]}>
-        <Text style={tokens.badgeText}>token styles</Text>
-      </View>
-    </View>
-  );
-}
-
-// Your own strategy: same JSON shape on every AppDimens platform.
-const brand = defineCustomStrategy({
-  id: 'brand',
-  reference: {width: 360, height: 640},
-  curve: {type: 'power', exponent: 0.8},
-  clamp: {min: 0.85, max: 1.6},
-  fontScale: {max: 1.3},
-  rules: [
-    {
-      name: 'large',
-      when: {device: ['tablet', 'desktop']},
-      set: {curve: {type: 'logarithmic', k: 0.4}},
-    },
-  ],
-});
-
-// Simplest forms: the formula is the value, or a factor computed in code.
-const product = customScaleStrategy(({width, clamp}) => clamp(width / 360, 0.85, 1.8));
-
-function CustomCard() {
-  const styles = useStyles();
-  const s = useCustomStrategy(); // brand, from CustomStrategyProvider
-  const hud = useCustomStrategy(CustomPresets.GAME_HUD);
-  const formula = useCustomStrategy('base * (tablet ? 0.9 : 1) * clamp(sw / 360, 0.85, 1.6)');
-  const factor = useCustomStrategy(product);
-  return (
-    <View style={styles.card}>
-      <Text style={styles.title}>Custom strategy</Text>
-      <Text style={{fontSize: s.sp(11)}}>{s.explain()}</Text>
-      <View style={{flexDirection: 'row', gap: s.dp(8)}}>
-        <View style={{width: s.dp(48), height: s.dp(48), backgroundColor: '#6a1b9a'}} />
-        <View style={{width: hud.dp(48), height: hud.dp(48), backgroundColor: '#ab47bc'}} />
-        <View style={{width: formula.dp(48), height: formula.dp(48), backgroundColor: '#ce93d8'}} />
-        <View style={{width: factor.dp(48), height: factor.dp(48), backgroundColor: '#e1bee7'}} />
-      </View>
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{selected: on}}
+      onPress={onPress}
+      style={{
+        minHeight: 44,
+        justifyContent: 'center',
+        paddingHorizontal: 14,
+        borderRadius: 22,
+        borderWidth: 1,
+        borderColor: on ? colors.lamp : colors.line,
+      }}>
+      <Text style={{color: on ? colors.lamp : colors.ink, fontSize: 14}}>{title}</Text>
+    </Pressable>
   );
 }
 
 export default function App() {
-  const styles = useStyles();
+  const [page, setPage] = useState<PageName>('Departures');
+  const [screen, setScreen] = useState<ScreenName>('This device');
+  const [rotated, setRotated] = useState(false);
+  const [fontScale, setFontScale] = useState<number | undefined>();
+  const nextFont = FONT_SIZES[(FONT_SIZES.indexOf(fontScale ?? 1) + 1) % FONT_SIZES.length];
   return (
-    <AppDimensProvider>
-      <ScrollView contentContainerStyle={styles.screen}>
-        <MetricsCard />
-        <StrategiesCard />
-        <ResizeCard />
-        <CustomStrategyProvider strategy={brand}>
-          <CustomCard />
-        </CustomStrategyProvider>
+    <View style={{flex: 1, backgroundColor: colors.night}}>
+      <ScrollView
+        horizontal
+        style={{flexGrow: 0, backgroundColor: colors.panel}}
+        contentContainerStyle={{padding: 8, gap: 8}}>
+        {(Object.keys(SCREENS) as ScreenName[]).map(name => (
+          <BarButton key={name} title={name} on={name === screen} onPress={() => setScreen(name)} />
+        ))}
+        {SCREENS[screen] && <BarButton title="Rotate" onPress={() => setRotated(!rotated)} />}
+        <BarButton
+          title={fontScale ? `Font ${Math.round(fontScale * 100)} %` : 'Font size'}
+          onPress={() => setFontScale(nextFont)}
+        />
       </ScrollView>
-    </AppDimensProvider>
+      <Preview screen={screen} rotated={rotated} fontScale={fontScale}>
+        <Gallery page={page} onPage={setPage} />
+      </Preview>
+    </View>
   );
 }

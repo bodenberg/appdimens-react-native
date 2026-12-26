@@ -7,6 +7,10 @@ module.exports = {
   },
   moduleNameMapper: {
     '^react-native$': '<rootDir>/__mocks__/react-native.ts',
+    '^react$': '<rootDir>/node_modules/react',
+    '^appdimens-react-native$': '<rootDir>/src/index.ts',
+    '^appdimens-react-native/(resize|units|custom)$': '<rootDir>/src/$1/index.ts',
+    '^appdimens-react-native/(.+)$': '<rootDir>/src/strategies/$1/index.ts',
   },
   collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/strategies/*/number.ts'],
   coverageThreshold: {
