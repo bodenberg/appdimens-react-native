@@ -87,8 +87,8 @@ export function defaultDeviceClass(m: DimenMetrics): DeviceClass {
     case UiModeType.VR_HEADSET:
       return 'vr';
   }
-  const platform = Platform as {OS?: string; isTV?: boolean};
-  if (platform.isTV) return 'tv';
+  const platform = Platform as {OS?: string; isTV?: boolean; constants?: {uiMode?: string}};
+  if (platform.isTV || platform.constants?.uiMode === 'tv') return 'tv';
   if (platform.OS === 'macos' || platform.OS === 'windows') return 'desktop';
   return m.smallestWidthDp >= TABLET_MIN_SMALLEST_WIDTH_DP ? 'tablet' : 'phone';
 }

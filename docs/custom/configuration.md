@@ -135,7 +135,7 @@ defineCustomStrategy({
 The device class is detected in this order:
 
 1. UI mode (`UiModeType.TELEVISION` → `tv`, `CAR` → `car`, `WATCH` → `watch`, `DESK` → `desktop`, `VR_HEADSET` → `vr`), set with `DimenCache.setUiModeType(…)` or `<AppDimensProvider uiModeType>`.
-2. `Platform.isTV` → `tv`.
+2. `Platform.isTV`, or `Platform.constants.uiMode === 'tv'` (Vega OS) → `tv`.
 3. `Platform.OS` `macos` / `windows` → `desktop`.
 4. Size: `sw >= 600` → `tablet`, otherwise `phone`.
 

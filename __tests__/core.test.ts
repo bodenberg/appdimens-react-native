@@ -17,6 +17,7 @@ import {
   sdpMode,
   sdpModePlain,
   sdpQualifier,
+  sdpPx,
   sdpQualifierPx,
   sdpRotate,
   sdpRotatePlain,
@@ -150,6 +151,22 @@ describe('DimenCache', () => {
     expect(DimenCache.getCachedUiModeType()).toBe('FOLD_OPEN');
     DimenCache.setUiModeType(null);
     expect(DimenCache.invalidateOnConfigChange().uiModeType).toBe('NORMAL');
+  });
+
+  test('Vega OS (Fire TV): 960x540 dp at scale 2, TV mode from Platform.constants.uiMode', () => {
+    Platform.OS = 'kepler';
+    Platform.constants = {uiMode: 'tv'};
+    try {
+      DimenCache.setMetricsOverride({width: 960, height: 540, density: 2});
+      expect(DimenCache.getCachedUiModeType()).toBe('TELEVISION');
+      expect(sdp(16)).toBeCloseTo(28.8, 4);
+      expect(sdpPx(16)).toBeCloseTo(57.6, 4);
+      expect(sdpMode(16, 10, UiModeType.TELEVISION)).toBeCloseTo(18, 4);
+    } finally {
+      Platform.OS = 'android';
+      delete Platform.constants;
+      DimenCache.setMetricsOverride(null);
+    }
   });
 
   test('stop / start watching', () => {

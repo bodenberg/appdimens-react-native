@@ -22,8 +22,14 @@ let watching = false;
 let subscriptions: Array<{remove: () => void} | undefined> = [];
 
 function detectUiModeType(): UiModeType {
-  const p = Platform as unknown as {isTV?: boolean; isVision?: boolean; OS?: string};
-  if (p.isTV) return UiModeType.TELEVISION;
+  const p = Platform as unknown as {
+    isTV?: boolean;
+    isVision?: boolean;
+    OS?: string;
+    constants?: {uiMode?: string};
+  };
+  // `constants.uiMode` is documented for Vega OS (Fire TV), where `isTV` has no stated value.
+  if (p.isTV || p.constants?.uiMode === 'tv') return UiModeType.TELEVISION;
   if (p.isVision || p.OS === 'visionos') return UiModeType.VR_HEADSET;
   return UiModeType.NORMAL;
 }
