@@ -41,7 +41,7 @@ Responsive dimension helpers for React Native. Each strategy has its own guide. 
 - **Number extensions.** Opt in with `import 'appdimens-react-native/number'` (or `.../<strategy>/number`), then `(16).sdp`.
 - **Font sizes.** Use `ssp`, `hsp`, `wsp` or `sem` for `fontSize`. Do not use `*Px` values there, because React Native would apply the font scale twice.
 - **Reactivity.** Functions read the current window when they are called. A component re-renders on rotation only if it subscribes with `useDimenMetrics()` (alias `useAppDimens()`), or uses `DimenStyleSheet` or `createDimenStyles`.
-- **Overrides.** `DimenCache.setUiModeType(UiModeType.FOLD_OPEN)` and `DimenCache.setMetricsOverride({...})` change what the library sees, for example on a foldable or in a preview. `AppDimensProvider` provides the same as a component.
+- **Overrides.** `DimenCache.setUiModeType(UiModeType.FOLD_OPEN)` and `DimenCache.setMetricsOverride({...})` change what the library sees, for example on a foldable or in a preview. `smallestWidth` there sets the value `sdp` reads when it is not the shorter side of the window. `AppDimensProvider` provides the same as a component.
 
 ## Reference values
 

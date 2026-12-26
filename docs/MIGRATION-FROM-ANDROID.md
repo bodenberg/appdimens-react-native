@@ -42,7 +42,7 @@ Prefer Kotlin-looking code? `import 'appdimens-react-native/number'` once, then 
 | Topic | Android | React Native |
 |---|---|---|
 | Recomposition | automatic on configuration change | call `useDimenMetrics()` or use `createDimenStyles` / `DimenStyleSheet` |
-| `smallestScreenWidthDp` | from `Configuration` | smallest side of the current window |
+| `smallestScreenWidthDp` | from `Configuration` | shorter side of the current window, or the `smallestWidth` you pass in `setMetricsOverride` |
 | UI mode | `UiModeManager`, hinge sensor, WindowManager | TV and visionOS detected; fold/flip/car/watch/desk set by the app (`AppDimensProvider` or `DimenCache.setUiModeType`) |
 | Multi-window | `Activity.isInMultiWindowMode` | window < 85% of the display (`Dimensions` window vs screen), or `DimenCache.setMultiWindowMode` |
 | Physical units | real `xdpi` | platform reference (160 dp/in Android, 163 pt/in iOS, 96 px/in web) unless `setDpPerInch` |

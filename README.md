@@ -328,7 +328,7 @@ Numbers vary by machine and engine (Hermes vs V8); the point is that dimension r
 ## Differences from Android
 
 - Results are **dp** numbers (RN layout units) instead of `Dp` objects; `Px` variants return physical pixels.
-- `smallestScreenWidthDp` is the smallest side of the current window.
+- `smallestScreenWidthDp` is the shorter side of the current window. If a native module gives you Android's own value, pass it as `smallestWidth` in `setMetricsOverride` or the provider.
 - Multi-window (`…i` variants): uses `Dimensions.get('screen')` vs `('window')` (window smaller than 85% of the display); can be forced with `DimenCache.setMultiWindowMode`.
 - Physical units use the platform's logical DPI unless calibrated.
 - Text auto-resize uses an estimator unless you pass a `measure` function.
