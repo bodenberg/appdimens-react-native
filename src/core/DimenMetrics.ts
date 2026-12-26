@@ -138,6 +138,12 @@ export interface DimenMetricsInput {
   width: number;
   /** Window height in dp. */
   height: number;
+  /**
+   * Smallest width in dp, when it is not the shorter side of the window: React Native does not
+   * report it, but a native module can (Android `Configuration.smallestScreenWidthDp`).
+   * Defaults to `min(width, height)`. It drives `sdp` / `ssp`, not the aspect ratio.
+   */
+  smallestWidth?: number;
   /** Physical display width in dp (`Dimensions.get('screen').width`). Defaults to `width`. */
   screenWidth?: number;
   /** Physical display height in dp. Defaults to `height`. */
@@ -167,7 +173,7 @@ export class DimenMetrics {
   readonly version: number;
   readonly screenWidthDp: number;
   readonly screenHeightDp: number;
-  /** Smallest side of the current window (Android `smallestScreenWidthDp`). */
+  /** Android `smallestScreenWidthDp`: the `smallestWidth` input, or the shorter side of the window. */
   readonly smallestScreenWidthDp: number;
   readonly displayWidthDp: number;
   readonly displayHeightDp: number;
@@ -180,7 +186,7 @@ export class DimenMetrics {
   readonly isInMultiWindowMode: boolean;
   readonly minDimensionDp: number;
   readonly maxDimensionDp: number;
-  /** Smallest width with the Android fallbacks (min side, then 300). */
+  /** `smallestScreenWidthDp`, or 300 when the window has no size yet. */
   readonly smallestWidthDp: number;
   /** `smallestWidthDp / 300`. */
   readonly scale: number;
@@ -211,7 +217,7 @@ export class DimenMetrics {
     this.screenHeightDp = h;
     this.minDimensionDp = Math.min(w, h);
     this.maxDimensionDp = Math.max(w, h);
-    this.smallestScreenWidthDp = this.minDimensionDp;
+    this.smallestScreenWidthDp = nonNegative(input.smallestWidth) || this.minDimensionDp;
     this.displayWidthDp = nonNegative(input.screenWidth) || w;
     this.displayHeightDp = nonNegative(input.screenHeight) || h;
     this.density = finitePositive(input.density, 1);
@@ -234,7 +240,7 @@ export class DimenMetrics {
           this.maxDimensionDp < dMax * MULTI_WINDOW_THRESHOLD);
     }
 
-    this.smallestWidthDp = this.minDimensionDp > 0 ? this.minDimensionDp : BASE_WIDTH_DP;
+    this.smallestWidthDp = this.smallestScreenWidthDp || BASE_WIDTH_DP;
     this.scale = this.smallestWidthDp * INV_BASE_RATIO;
     this.screenWidthFactor = w * INV_BASE_RATIO;
     this.screenHeightFactor = h * INV_BASE_RATIO;
@@ -364,6 +370,8 @@ export class DimenMetrics {
     return (
       nonNegative(o.width) === this.screenWidthDp &&
       nonNegative(o.height) === this.screenHeightDp &&
+      (nonNegative(o.smallestWidth) || Math.min(nonNegative(o.width), nonNegative(o.height))) ===
+        this.smallestScreenWidthDp &&
       (nonNegative(o.screenWidth) || nonNegative(o.width)) === this.displayWidthDp &&
       (nonNegative(o.screenHeight) || nonNegative(o.height)) === this.displayHeightDp &&
       finitePositive(o.density, 1) === this.density &&

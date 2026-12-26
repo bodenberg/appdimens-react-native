@@ -35,6 +35,8 @@ import {
   installNumberExtensions,
   uninstallNumberExtensions,
   scaledKernels,
+  hdp,
+  wdp,
 } from '../src';
 import {powerDp, powerSp, pwsdp} from '../src/strategies/power';
 import * as percent from '../src/strategies/percent';
@@ -167,6 +169,26 @@ describe('DimenCache', () => {
       delete Platform.constants;
       DimenCache.setMetricsOverride(null);
     }
+  });
+
+  test('smallestWidth replaces the shorter side for sdp, and nothing else', () => {
+    // Android split-screen: a 360x400 window on a device whose smallest width is 600.
+    DimenCache.setMetricsOverride({width: 360, height: 400});
+    const window = DimenCache.currentMetrics;
+    const m = DimenCache.setMetricsOverride({width: 360, height: 400, smallestWidth: 600});
+    expect(m.version).not.toBe(window.version);
+    expect(DimenCache.refresh()).toBe(m);
+    expect(m.smallestScreenWidthDp).toBe(600);
+    expect(sdp(16)).toBeCloseTo(32);
+    expect(wdp(16)).toBeCloseTo(19.2);
+    expect(hdp(16)).toBeCloseTo((16 * 400) / 300);
+    expect(m.normalizedAspectRatio).toBe(window.normalizedAspectRatio);
+    expect(m.diagonalScale).toBe(window.diagonalScale);
+    for (const smallestWidth of [undefined, 0, -1, NaN, Infinity]) {
+      expect(new DimenMetrics({width: 360, height: 400, smallestWidth}).smallestWidthDp).toBe(360);
+    }
+    expect(new DimenMetrics({width: 0, height: 0}).smallestWidthDp).toBe(300);
+    DimenCache.setMetricsOverride(null);
   });
 
   test('stop / start watching', () => {
