@@ -347,7 +347,7 @@ npm run validate      # generated check + typecheck + lint + format + tests + bu
 npm run bench
 ```
 
-Generated files (`src/strategies/*`, root proxy folders) must not be edited by hand. See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs `validate` on Node 18/20/22; pushing a `vX.Y.Z` tag publishes to npm (needs the `NPM_TOKEN` secret).
+Generated files (`src/strategies/*`, root proxy folders) must not be edited by hand. See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs `validate` on Node 18/20/22; pushing a `vX.Y.Z` tag publishes to npm (no token, by trusted publishing).
 
 <!-- appdimens-family:begin (maintained in bodenberg/appdimens tools/family_block.py) -->
 ## 🌍 AppDimens family
