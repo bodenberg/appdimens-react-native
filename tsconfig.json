@@ -17,8 +17,15 @@
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["jest", "react"],
-    "noEmit": true
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "react": ["node_modules/@types/react"],
+      "react-native": ["node_modules/react-native"],
+      "appdimens-react-native": ["src/index.ts"],
+      "appdimens-react-native/*": ["src/strategies/*/index.ts", "src/*/index.ts"]
+    }
   },
   "include": ["src", "__tests__", "__mocks__", "example"],
-  "exclude": ["node_modules", "lib"]
+  "exclude": ["node_modules", "lib", "example/node_modules", "example/dist"]
 }

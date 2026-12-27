@@ -50,3 +50,22 @@ jobs:
       - name: Pack dry-run
         if: matrix.node == 22
         run: npm pack --dry-run
+
+  example:
+    name: Example app (Android, iOS and web bundles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: example
+    env:
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: example/package-lock.json
+      - run: npm ci
+      - run: npm run bundle

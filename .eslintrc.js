@@ -12,5 +12,5 @@ module.exports = {
     '@typescript-eslint/no-unused-vars': ['error', {argsIgnorePattern: '^_'}],
     'no-self-compare': 'off',
   },
-  ignorePatterns: ['lib/', 'node_modules/', 'src/strategies/*/number.ts'],
+  ignorePatterns: ['lib/', 'node_modules/', 'example/dist/', 'src/strategies/*/number.ts'],
 };
