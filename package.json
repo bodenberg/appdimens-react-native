@@ -1,6 +1,6 @@
 {
   "name": "appdimens-react-native",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "AppDimens Dynamic for React Native — responsive dp/sp scaling (sdp, hdp, wdp, ssp…) with 12 strategies, resize and physical units. Same API names as the Android library, pure JS, O(1) per call.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",

@@ -1,6 +1,6 @@
 # AppDimens Dynamic for React Native
 
-**Responsive `dp` / `sp` for React Native — the same API as [AppDimens Dynamic for Android](https://github.com/bodenberg/appdimens-dynamic) (3.2.0).**
+**Responsive `dp` / `sp` for React Native — the same API as [AppDimens Dynamic for Android](https://github.com/bodenberg/appdimens-dynamic) (3.3.0).**
 
 `sdp`, `hdp`, `wdp`, `ssp`, `sem`, the `a` / `Ph` / `Lw` / `Px` suffixes, 12 scaling strategies, conditional facilitators (`*Rotate`, `*Mode`, `*Qualifier`, `*Screen`), `scaledDp().screen(…)` builders, constraint-based **resize** and **physical units** — with the exact Android formulas, verified by parity tests against every one of the 3,168 generated functions.
 
@@ -259,8 +259,6 @@ TV is detected automatically (`Platform.isTV`, or `Platform.constants.uiMode` on
 ---
 
 ### 11. Custom strategies (your own scaling)
-
-> New module: the version of `appdimens-react-native` on npm does not have it yet, it comes with the next release.
 
 When no built-in curve fits, define your own. The simplest way is to write the math as ordinary TypeScript on one line. The editor autocompletes `base`, `sw`, `width`, `tablet`, `pow`, `clamp`…, and typos are type errors:
 

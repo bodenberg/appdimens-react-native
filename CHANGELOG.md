@@ -5,7 +5,7 @@ All notable changes to this project are documented here. The format follows
 [Semantic Versioning](https://semver.org/). Versions are aligned with
 [AppDimens Dynamic for Android](https://github.com/bodenberg/appdimens-dynamic).
 
-## Latest — in production (`main`)
+## [3.3.0] — not published yet
 
 ### Security
 - Very long hostile text can no longer freeze the app: long digit runs in `DimenStyleSheet` values and strategy JSON with an unclosed string took

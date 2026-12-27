@@ -5,7 +5,7 @@ description: Use this skill for any React Native responsive layout or scaling qu
 
 # AppDimens Dynamic for React Native — project workflow
 
-**Library (3.2.0):** npm package `appdimens-react-native`. Main entry = core + **scaled** strategy + React integration; one sub-path per extra strategy (`/percent`, `/power`, `/fluid`, `/auto`, `/diagonal`, `/fill`, `/fit`, `/interpolated`, `/logarithmic`, `/perimeter`, `/density`) plus `/resize` and `/units`. API names are identical to the Android library [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic) 3.2.0.
+**Library (3.3.0):** npm package `appdimens-react-native`. Main entry = core + **scaled** strategy + React integration; one sub-path per extra strategy (`/percent`, `/power`, `/fluid`, `/auto`, `/diagonal`, `/fill`, `/fit`, `/interpolated`, `/logarithmic`, `/perimeter`, `/density`) plus `/resize` and `/units`. API names are identical to the Android library [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic) 3.3.0.
 
 **Install:** `npm install appdimens-react-native` (pure JS — no native module, no pods, works with Expo, New Architecture, Hermes, React Native Web).
 
