@@ -61,7 +61,7 @@ export function createDimenStyles<T extends NamedStyles<T> | NamedStyles<any>>(
 // ── Token style sheets ('16sdp', '12ssp', '-8hdpLw', '10pwsdp', …) ────────────
 
 const registry = new Map<string, DimenFn>(Object.entries(scaledKernels));
-const TOKEN = /^(-?(?:\d+\.?\d*|\.\d+))([A-Za-z]+)$/;
+const TOKEN = /^(-?(?:\d+(?:\.\d*)?|\.\d+))([A-Za-z]+)$/;
 
 /** Unit tokens: `${number}${unit}`. */
 export type DimenToken = `${number}${string}`;

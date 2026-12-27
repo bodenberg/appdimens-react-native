@@ -17,7 +17,7 @@ import * as logarithmic from '../src/strategies/logarithmic';
 import * as perimeter from '../src/strategies/perimeter';
 import * as density from '../src/strategies/density';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const naming = require('../scripts/naming');
 
 const MODULES: Record<string, any> = {

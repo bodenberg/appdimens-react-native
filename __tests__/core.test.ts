@@ -394,7 +394,7 @@ describe('number extensions', () => {
   });
 
   test('side-effect entry point', () => {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     require('../src/number');
     DimenCache.setMetricsOverride(phone);
     expect((16 as any).ssp).toBeCloseTo(19.2);
