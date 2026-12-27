@@ -20,6 +20,9 @@ All notable changes to this project are documented here. The format follows
   With it the library passes every shared [conformance case](https://github.com/bodenberg/appdimens/tree/main/conformance), 15,347 of 15,347.
 - **Vega OS (Fire TV):** TV mode is also read from `Platform.constants.uiMode`, and a new guide covers [Fire OS and Vega OS](docs/FIRE-OS-AND-VEGA.md).
 
+### Fixed
+- **Custom strategies:** formulas and JSON documents nested without end are refused with the normal error (more than 64 levels, or 300 operators in a formula). They threw `RangeError: Maximum call stack size exceeded`.
+
 ## [3.2.0] - 2026-10-12
 
 Complete rewrite as a port of **AppDimens Dynamic 3.2.0** (Android). The 2.x API
