@@ -2,6 +2,8 @@
 
 ## 1. Install
 
+> New module: the version of `appdimens-react-native` on npm does not have it yet, it comes with the next release.
+
 ```bash
 npm install appdimens-react-native   # or: yarn add appdimens-react-native
 ```

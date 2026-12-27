@@ -14,7 +14,7 @@ The diagonal combines both sides into one number. `dgsdp`, `dghdp` and `dgwdp` r
 
 ```text
 diagonal = sqrt(shorter^2 + longer^2)      shorter, longer = the two window sides
-factor   = diagonal / 611.6305             611.6305 = sqrt(300^2 + 533^2)
+factor   = diagonal / 611.6305             611.6305: family constant, about sqrt(300^2 + 533^2)
 out      = value * factor                  (with a: * (1 + k * ln(nAR)), k = 0.08 / 30)
 ```
 
