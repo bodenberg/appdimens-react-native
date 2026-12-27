@@ -22,6 +22,9 @@ All notable changes to this project are documented here. The format follows
 - **Example app:** `example/` is now a complete Expo app for Android, iOS and the web, with every strategy, conditions, text and font size,
   custom strategies, resize and physical units, on a window you choose.
 
+### Fixed
+- **Custom strategies:** formulas and JSON documents nested without end are refused with the normal error (more than 64 levels, or 300 operators in a formula). They threw `RangeError: Maximum call stack size exceeded`.
+
 ## [3.2.0] - 2026-10-12
 
 Complete rewrite as a port of **AppDimens Dynamic 3.2.0** (Android). The 2.x API
