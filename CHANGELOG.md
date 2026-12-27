@@ -7,6 +7,11 @@ All notable changes to this project are documented here. The format follows
 
 ## Latest — in production (`main`)
 
+### Security
+- Very long hostile text can no longer freeze the app: long digit runs in `DimenStyleSheet` values and strategy JSON with an unclosed string took
+  seconds, growing with the square of the size. They are now linear, with the same results.
+- Development tools updated to patched versions (cross-spawn, node-forge, ws, semver, terser, typescript-eslint 8). The package itself has no dependencies.
+
 ### Added
 - **Custom scaling strategies (`appdimens-react-native/custom`)**, a port of Android `appdimens-dynamic-custom`.
   - **Config format:** the same JSON as every AppDimens platform. It covers reference frame, axis, curves (linear, power, logarithmic, interpolated, constant, breakpoints, free-form text `expression`, function), a per-value text `formula`, factor/value bounds, aspect ratio, font-scale policy, and rules per device class / screen range / orientation / multi-window.
