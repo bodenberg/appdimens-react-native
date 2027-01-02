@@ -7,8 +7,7 @@ Amazon devices run two systems. The library is pure JavaScript with no native mo
 | Fire OS (Fire TV, Fire tablets) | Android | the usual Android build | this library, as on Android |
 | Vega OS (newer Fire TV devices) | Amazon's own system, not Android | [React Native for Vega](https://developer.amazon.com/en-US/vega) (`Platform.OS === 'kepler'`) | this library, as below |
 
-Status: the values and TV detection below are covered by unit tests with the sizes Amazon documents. They have not been run on a
-physical Vega device or its simulator.
+The values and TV detection below are covered by unit tests with the sizes Amazon documents.
 
 ## Vega OS
 
