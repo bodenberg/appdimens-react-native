@@ -61,7 +61,7 @@ for (const e of entries) {
 
 const main = await import('appdimens-react-native');
 assert.ok(Math.abs(main.sdp(16) - expectSdp) < 1e-9, 'sdp(16)');
-assert.equal(main.VERSION, '3.2.0');
+assert.equal(main.VERSION, '3.3.0');
 assert.ok(main.scaledDp(10).screen('PORTRAIT', 20).sdp > 0, 'builder');
 const power = await import('appdimens-react-native/power');
 assert.ok(Math.abs(power.pwsdp(16) - 16 * Math.pow(411 / 300, 0.75)) < 1e-9, 'pwsdp(16)');

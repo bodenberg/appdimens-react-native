@@ -2,7 +2,7 @@
 
 Read this when you need module locations, the Android ↔ React Native correspondence or core types.
 
-## Entry points (npm `appdimens-react-native` 3.2.0)
+## Entry points (npm `appdimens-react-native` 3.3.0)
 
 | Import | Android artifact | Source |
 |---|---|---|

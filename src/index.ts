@@ -77,4 +77,4 @@ export {createDimenStyles, DimenStyleSheet} from './react/styles';
 export type {DimenStylesHook, DimenToken} from './react/styles';
 
 /** Library version (aligned with appdimens-dynamic for Android). */
-export const VERSION = '3.2.0';
+export const VERSION = '3.3.0';
